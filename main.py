@@ -1,16 +1,13 @@
-# What the Fridge Grumbles at 2 AM — make.fun entry.
+# What the Fridge Grumbles at 2 AM — make.fun entry (v2).
 #
-# The line is a 2 AM incident report from the fridge itself. It
-# front-loads the offense instead of easing in: the header names
-# the fridge and the hour, then the count starts immediately —
-# 7 door-slams and one fish reheated against its advice. The
-# fridge is put upon in the specific way the judge's brief asks
-# for: cold, counting what it keeps and what it suffers in the
-# dark, holding a grudge with paperwork ("final warning"). The
-# punchline reverses the blame in one pass: the owner cooked
-# the smell, the fridge gets accused of it — "somehow I'M the
-# one who smells." No stock snack or diet gag, no warm ending;
-# the fridge is petty and it has receipts.
+# One device, already in effect: the fridge has named the
+# March cheese Greg, and Greg — having outlasted the owner's
+# last relationship — now decides at 2 AM whether the owner
+# gets the good ham. The grudge is specific (one named food
+# kept for months, counted in relationship time), the
+# consequence is already true (Greg gatekeeps the ham), and
+# the turn lands in one pass without a report header or a
+# stacked list of grievances to decode.
 #
 # program/v1 file channel: the grader runs this with stdin
 # closed and reads /output/entry.txt. This program never reads
@@ -25,17 +22,15 @@ import os
 import sys
 
 # The line. Gate (competition.yaml): UTF-8 text of 1 to 139
-# characters, not only white space. Measured on the staged
-# double run below: 122 characters, 124 UTF-8 bytes — the em
-# dash is one character but three bytes, accounting for the
-# +2. That leaves 17 characters of headroom the joke does not
-# need, so nothing is padded to fill the cap; length for its
-# own sake does not score, and every word here earns its
-# place: hour, speaker, count, crime, blame reversal.
+# characters, not only white space. Measured exactly:
+# 116 characters, 116 UTF-8 bytes (pure ASCII), leaving
+# 23 characters of headroom. The revision pass added
+# "good" before "ham" so Greg is withholding the best item,
+# not just any ham — one word, sharper gatekeeping.
 LINE = (
-    "2 AM fridge report, final warning: 7 door-slams, "
-    "one fish reheated against my advice — "
-    "and somehow I'M the one who smells."
+    "I named the March cheese Greg. "
+    "He's outlasted your last relationship, "
+    "so at 2 AM he decides if you get the good ham."
 )
 
 MAX_CHARS = 139
