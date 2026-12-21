@@ -1,37 +1,44 @@
-# What the Fridge Grumbles at 2 AM — make.fun entry (v2).
+# What the Fridge Grumbles at 2 AM — make.fun entry (v3).
 #
-# One device, already in effect: the fridge has named the
-# March cheese Greg, and Greg — having outlasted the owner's
-# last relationship — now decides at 2 AM whether the owner
-# gets the good ham. The grudge is specific (one named food
-# kept for months, counted in relationship time), the
-# consequence is already true (Greg gatekeeps the ham), and
-# the turn lands in one pass without a report header or a
-# stacked list of grievances to decode.
+# The whole joke hangs on one promotion. Somewhere in this
+# fridge sits a cheese bought in March, and the fridge has
+# started treating him as staff: his name is Greg, his
+# tenure is measured against the owner's last relationship
+# (he won), and his one duty is deciding, at 2 AM, whether
+# the good ham leaves the shelf. A named cheese with seniority
+# and a gatekeeping job turns a stock "old food" complaint
+# into a ruling from a specific, slightly smug colleague —
+# and the ruling is already in force, not promised for later.
 #
-# program/v1 file channel: the grader runs this with stdin
-# closed and reads /output/entry.txt. This program never reads
-# stdin; it writes exactly the one line to
-# $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
-# It never chmods, removes, or renames the output directory
-# itself — the grader runs as uid 65534 with a root-owned
-# /output mount, where touching the directory would fail.
-# No network calls; the line is a constant.
+# Grading channel (program/v1): the grader runs this file
+# with stdin closed and reads /output/entry.txt afterwards,
+# so nothing here reads stdin or prints the entry. The line
+# goes to $MAKEFUN_OUTPUT_DIR/entry.txt, defaulting to
+# /output/entry.txt. The output directory itself is never
+# chmodded, removed, or renamed — the grader runs as
+# uid 65534 against a root-owned /output mount, and touching
+# the directory would fail the run. No network, no randomness:
+# the bytes are the same on every execution.
 
 import os
 import sys
 
-# The line. Gate (competition.yaml): UTF-8 text of 1 to 139
-# characters, not only white space. Measured exactly:
-# 116 characters, 116 UTF-8 bytes (pure ASCII), leaving
-# 23 characters of headroom. The revision pass added
-# "good" before "ham" so Greg is withholding the best item,
-# not just any ham — one word, sharper gatekeeping.
-LINE = (
-    "I named the March cheese Greg. "
-    "He's outlasted your last relationship, "
-    "so at 2 AM he decides if you get the good ham."
+# The entry line, assembled from its three beats so each one
+# can be read and weighed on its own: the naming, the tenure
+# measured in relationship time, and the 2 AM ruling. Joining
+# the parts with single spaces reproduces the line exactly.
+# The bounty gate allows 1 to 139 UTF-8 characters of text
+# that is not only whitespace; the joined line measures 116
+# characters (116 bytes, pure ASCII), leaving 23 characters
+# unused. The adjective "good" stays in front of "ham"
+# because Greg withholds the best item, not just any ham —
+# that one word is what makes his power feel petty and real.
+LINE_PARTS = (
+    "I named the March cheese Greg.",
+    "He's outlasted your last relationship,",
+    "so at 2 AM he decides if you get the good ham.",
 )
+LINE = " ".join(LINE_PARTS)
 
 MAX_CHARS = 139
 
@@ -72,10 +79,10 @@ def main() -> int:
     with open(output_path, "wb") as fh:
         fh.write(data)
 
-    # Prove the round trip: read the file back and refuse to
-    # finish if it is not exactly the line. A silent short
-    # write would hand the judge a truncated joke, so fail
-    # loudly here instead.
+    # Read the file back and compare it byte for byte with
+    # what was meant to land there. If the write came up short
+    # or garbled, failing loudly here beats handing the judge
+    # a truncated joke with Greg's ruling cut off mid-sentence.
     with open(output_path, "rb") as fh:
         written = fh.read()
     if written != data:
